@@ -18,31 +18,25 @@
   }
   img{width:132px;height:132px;border-radius:28px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
   h1{margin:6px 0 0;font-size:22px;color:var(--gold);font-weight:700}
-  p{margin:0;font-size:13px;color:#9fbcb0}
+  p.sub{margin:0;font-size:13px;color:#9fbcb0}
   a.btn{
-    margin-top:10px;display:inline-block;padding:14px 26px;border-radius:14px;
-    background:linear-gradient(180deg,#1b5142,#143d33);border:1px solid rgba(217,180,91,.35);
-    color:var(--gold);font-weight:700;text-decoration:none;font-size:15px;
+    margin-top:14px;display:inline-block;padding:16px 34px;border-radius:16px;
+    background:linear-gradient(180deg,#e6c87f,#cfa844);color:#12251f;
+    font-weight:700;text-decoration:none;font-size:17px;
   }
+  p.hint{margin:16px 0 0;font-size:12.5px;line-height:1.9;color:#9fbcb0;max-width:300px}
 </style>
-<script>
-  (function () {
-    var target = 'https://sayed-factory-eg-2026.github.io/quran2/';
-    var done = false;
-    function go() { if (!done) { done = true; location.replace(target); } }
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js').then(go, go);
-      setTimeout(go, 700);
-    } else {
-      go();
-    }
-  })();
-</script>
 </head>
 <body>
   <img src="icon-192.png" alt="القرآن الكريم">
   <h1>القرآن الكريم</h1>
-  <p>بصوت الشيخ مشاري راشد العفاسي</p>
+  <p class="sub">بصوت الشيخ مشاري راشد العفاسي</p>
   <a class="btn" href="https://sayed-factory-eg-2026.github.io/quran2/">افتح التطبيق</a>
+  <p class="hint">عشان تعمله أيقونة على الشاشة: من قائمة كروم ⋮ اختار «إضافة إلى الشاشة الرئيسية».</p>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  }
+</script>
 </body>
 </html>
